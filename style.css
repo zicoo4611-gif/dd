@@ -1,0 +1,531 @@
+/* إعادة ضبط الهوامش والخطوط */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* أهم خطوة: جعل الجسم يأخذ كامل الشاشة لضمان بقاء الفوتر في الأسفل */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* خط افتراضي جميل */
+}
+
+/* --- تنسيق الهيدر --- */
+header {
+    background-color: #fff;
+    width: 100%;
+    min-height: 6rem;
+    box-shadow: 0px 0px 12px rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 2rem;
+    flex-wrap: wrap;
+    position: sticky; /* إضافة sticky للهيدر ليبقى ثابتًا */
+    top: 0;
+    z-index: 100; /* قيمة عالية لضمان بقائه في الأعلى */
+}
+
+.nameh1 h1 {
+    font-size: 1.8rem;
+    color: #333;
+}
+
+.headerContainer {
+    display: flex;
+    align-items: center;
+}
+
+nav ul {
+    display: flex;
+    list-style-type: none;
+    font-size: 1.1rem;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    text-decoration: none;
+    margin-left: 1.5rem;
+    color: #555;
+    transition: color 0.3s ease;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #000;
+}
+
+/* --- تنسيق الحاوية الجديدة (تجمع المحتوى والسايدبار) --- */
+.page-content {
+    display: flex;          /* يجعل المحتوى والسايدبار بجانب بعض */
+    flex: 1;                /* تجعل هذه المنطقة تتمدد لتملأ الشاشة وتدفع الفوتر للأسفل */
+    width: 100%;
+    background-color: #f4f4f4; /* لون خلفية عام للصفحة */
+}
+
+/* --- تنسيق المحتوى الرئيسي (الكورسات) --- */
+.mainBox {
+    width: 80%;           /* يأخذ 80% من العرض */
+    padding: 20px;
+    background: #f9f9f9;  /* لون فاتح */
+}
+
+/* --- تنسيق القائمة الجانبية (Aside) --- */
+.mainSd {
+    width: 20%;           /* يأخذ 20% من العرض */
+    background: #ddd;     /* لون أغمق قليلاً للتمييز */
+    padding: 20px;
+    text-align: center;
+    /* ---------------------------------------------------- */
+    /* التعديلات الجديدة لإنشاء شريط التمرير والتثبيت (Sticky) */
+    /* ---------------------------------------------------- */
+    max-height: calc(100vh - 6rem - 6rem); 
+    overflow-y: auto;    
+    position: sticky;    
+    top: 6rem;           
+    /* ---------------------------------------------------- */
+}
+
+.oo-h1 {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+/* --- تنسيق الفوتر --- */
+footer {
+    background-color: #333;
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    width: 100%;
+    margin-top: auto; /* تأكيد إضافي ليبقى بالأسفل */
+    z-index: 10;
+}
+
+footer h1 { font-size: 1rem; margin-bottom: 5px; }
+footer h2 { font-size: 1.2rem; color: #ffeb3b; }
+
+
+/* --- تنسيق شبكة الكورسات (Grid) --- */
+.container {
+    width: 100%;
+    max-width: 1200px; /* تحديد أقصى عرض حتى لا تتشتت العناصر في الشاشات الكبيرة جداً */
+    margin: 0 auto;
+}
+
+.textTitle {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.cards-wrapper {
+    display: grid;
+    /* التجاوب السحري: أعمدة تلقائية */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+.img-1 {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.img-1:hover {
+    transform: translateY(-5px); /* تأثير حركة بسيط عند التحويم */
+}
+
+.img-1 img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.img-1 .titleh1 {
+    font-size: 1.1rem;
+    margin: 10px;
+    color: #333;
+    text-align: right;
+    padding: 0 10px;
+}
+
+.img-1 p {
+    font-size: 0.9rem;
+    padding: 0 10px 15px 10px;
+    color: #666;
+    line-height: 1.6;
+    text-align: right;
+}
+
+/* -------------------------------------------------- */
+/* التجاوب للشاشات الصغيرة (Mobile/Tablets) */
+/* -------------------------------------------------- */
+@media screen and (max-width: 768px) {
+    /* 1. تعديل الهيدر */
+    header {
+        flex-direction: column;
+        padding: 1rem;
+        text-align: center;
+        position: relative; /* إزالة Sticky في الجوال */
+    }
+    
+    .headerContainer, .nameh1 {
+        width: 100%;
+        justify-content: center;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+
+    nav ul li a { margin: 0 5px; }
+
+    /* 2. جعل المحتوى والسايدبار فوق بعضهما */
+    .page-content {
+        flex-direction: column; /* تحويل الاتجاه لعمودي */
+    }
+
+    .mainBox {
+        width: 100%; /* المحتوى يأخذ كامل العرض */
+    }
+
+    .mainSd {
+        width: 100%; /* السايدبار يأخذ كامل العرض */
+        max-height: none; /* إزالة الارتفاع الثابت والتمرير في وضع الجوال */
+        overflow-y: visible;
+        position: relative; 
+        top: 0;
+    }
+}
+
+/* --- تنسيق صفحة الاتصال (contact.html) - تنسيق موحد --- */
+/* (تم حذف كود contact-main/box لعدم الإطالة، لكنه موجود في ملفك) */
+.contact-main {
+    flex: 1; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    background-color: #f9f9f9; 
+}
+
+.contact-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    width: 100%;
+    text-align: right;
+}
+
+.contact-box .name {
+    font-size: 2rem;
+    color: #333; 
+    margin-bottom: 10px;
+    border-bottom: 2px solid #ddd; 
+    padding-bottom: 10px;
+}
+
+.contact-box p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="subject"],
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd; 
+    border-radius: 6px;
+    font-size: 1rem;
+    direction: rtl; 
+    transition: border-color 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #333; 
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    background-color: #333; 
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 25px;
+    transition: background-color 0.3s ease, transform 0.1s;
+    float: left;
+}
+
+.submit-btn:hover {
+    background-color: #000;
+}
+
+.submit-btn:active {
+    transform: translateY(1px);
+}
+/* --- تنسيق صفحة المنتدى (forum.html) --- */
+
+.forum-main {
+    flex: 1; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    background-color: #f9f9f9; 
+}
+
+.forum-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 900px; 
+    width: 100%;
+    text-align: right;
+}
+
+.forum-title {
+    font-size: 2rem;
+    color: #333; 
+    margin-bottom: 10px;
+    border-bottom: 2px solid #ddd; 
+    padding-bottom: 10px;
+}
+
+.forum-container p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.forum-section {
+    margin-top: 25px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #fff;
+}
+
+.forum-section h2 {
+    background-color: #333; 
+    color: white;
+    padding: 15px;
+    font-size: 1.3rem;
+    margin: 0;
+}
+
+.topic-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.3s;
+}
+
+.topic-row:hover {
+    background-color: #f0f0f0; 
+}
+
+.topic-title {
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+}
+
+.topic-meta {
+    font-size: 0.85rem;
+    color: #999;
+}
+
+/* آخر سطر لا يجب أن يحتوي على خط فاصل */
+.forum-section .topic-row:last-child {
+    border-bottom: none;
+}
+/* --- تنسيق صفحة من نحن (about-us.html) --- */
+
+.about-main {
+    flex: 1; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    background-color: #f9f9f9; 
+}
+
+.about-box {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 800px; 
+    width: 100%;
+    text-align: right;
+}
+
+.about-box .name {
+    font-size: 2.5rem;
+    color: #333; 
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd; 
+    padding-bottom: 15px;
+}
+
+.about-box p {
+    color: #444;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.about-heading {
+    font-size: 1.6rem;
+    color: #333;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* --- تنسيق صفحة المكتبات (libraries.html) --- */
+
+.libraries-main {
+    flex: 1; 
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    background-color: #f9f9f9; 
+}
+
+.libraries-container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    max-width: 900px; 
+    width: 100%;
+    text-align: right;
+}
+
+.libraries-container .name {
+    font-size: 2.5rem;
+    color: #333; 
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd; 
+    padding-bottom: 15px;
+}
+
+.libraries-container p {
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.library-section {
+    margin-top: 25px;
+}
+
+.library-heading {
+    font-size: 1.5rem;
+    color: #333;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 15px;
+}
+
+.resource-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dotted #ddd; 
+}
+
+.resource-title {
+    font-weight: bold;
+    color: #333;
+    flex-grow: 1;
+}
+
+.resource-meta {
+    font-size: 0.9rem;
+    color: #999;
+    margin: 0 15px;
+}
+
+.download-link {
+    background-color: #333;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.download-link:hover {
+    background-color: #000;
+}
+
+/* -------------------------------------------------- */
+/* التجاوب لصفحة المكتبات في الشاشات الصغيرة */
+/* -------------------------------------------------- */
+@media screen and (max-width: 600px) {
+    .resource-item {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    .resource-meta {
+        margin: 5px 0;
+    }
+    .download-link {
+        margin-top: 10px;
+    }
+}
+
+/* -------------------------------------------------- */
+/* التجاوب لصفحة المنتدى في الشاشات الصغيرة */
+/* -------------------------------------------------- */
+@media screen and (max-width: 600px) {
+    .topic-row {
+        flex-direction: column;
+        align-items: flex-end;
+    }
+    .topic-meta {
+        margin-top: 5px;
+        font-size: 0.75rem;
+    }
+}
